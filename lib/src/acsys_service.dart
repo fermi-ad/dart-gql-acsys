@@ -233,18 +233,17 @@ final class ACSysService implements ACSysServiceAPI {
         ),
       );
 
-  // Common code needed to do RPCs. The caller sends in a protobuf request and,
-  // optionally, a function to translate the protobuf reply into some other data
-  // type.
-  //ask Rich about this
   Map<String, dynamic> listConvert(List<String> inputList) {
     Map<String, dynamic> maps = {};
-    for (final ent in inputList) {
-      maps.putIfAbsent(ent, () => ent);
+    for (final ele in inputList) {
+      maps.putIfAbsent(ele, () => ele);
     }
     return maps;
   }
 
+  // Common code needed to do RPCs. The caller sends in a protobuf request and,
+  // optionally, a function to translate the protobuf reply into some other data
+  // type.
   Future<QueryResult> _doGraphQL({
     required String query,
     required Map<String, dynamic> withVariables,
